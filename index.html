@@ -15,10 +15,9 @@
 <meta property="og:image" content="https://refinemobile.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6746036339">
-<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(assets/fonts/archivo-latin-wdth-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
@@ -27,7 +26,7 @@
   --blue:#2457D6; --blue-2:#1B3FA8; --sky:#DCE6FF; --navy:#0B1330; --navy-2:#141E44;
   --orange:#FF7A1A; --green:#1FA971;
   --r:22px; --max:1180px;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,sans-serif;
+  --display:Archivo,system-ui,sans-serif; --body:Inter,system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -36,8 +35,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17p
 img,video{display:block;max-width:100%}
 a{color:inherit}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02}
-h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-stretch:125%;letter-spacing:-.035em;line-height:1.02}
+.brand,.ticker span,.ep .t b,.proof .rating b,.spot .stats b,.arena .pop,.merge .op{font-stretch:125%}
+h2{font-size:clamp(2rem,4.2vw,3.3rem)}
 h3{font-size:1.5rem;letter-spacing:-.015em}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .eyebrow::before{content:"";width:18px;height:3px;border-radius:3px;background:currentColor}
@@ -76,27 +76,30 @@ nav .links a:hover{color:var(--ink);background:rgba(14,20,36,.05)}
 .hero{position:relative;padding:56px 0 40px;overflow:hidden}
 .hero::before{content:"";position:absolute;width:820px;height:820px;right:-180px;top:-160px;background:radial-gradient(closest-side,#C9D8FF 0%,rgba(201,216,255,.55) 45%,rgba(243,244,248,0) 100%);z-index:-1}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
-.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem)}
+.hero h1{font-size:clamp(2.5rem,5.6vw,4.7rem);line-height:1}
 .hero h1 .hl{color:var(--blue);position:relative;white-space:nowrap}
 .hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--orange);border-radius:4px;z-index:-1;opacity:.9}
-.hero .lede{margin:24px 0 32px}
+.hero .lede{margin:24px 0 32px;max-width:27em}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .proof{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:30px;color:var(--ink-2);font-size:.92rem;font-weight:500}
 .proof span{display:inline-flex;align-items:center;gap:7px}
 .stars{color:#F5A300;letter-spacing:1px}
+.proof .rating{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 16px 7px 13px;gap:9px;color:var(--ink);box-shadow:0 10px 24px -14px rgba(11,19,48,.35)}
+.proof .rating .stars{font-size:1.2rem;letter-spacing:2px;line-height:1}
+.proof .rating b{font-family:var(--display);font-weight:800;font-size:1.1rem;line-height:1}
 .stage{position:relative;height:620px}
 .stage .p1{position:absolute;right:0;top:0;--w:310px}
 .stage .p2{position:absolute;right:230px;top:80px;--w:245px;transform:rotate(-7deg)}
-.stage .ratty{position:absolute;left:-50px;bottom:-24px;width:250px;z-index:3;filter:drop-shadow(0 24px 22px rgba(11,19,48,.28));animation:bob 5s ease-in-out infinite}
+.stage .ratty{position:absolute;left:-50px;bottom:-24px;width:250px;z-index:3;filter:drop-shadow(0 24px 22px rgba(11,19,48,.28))}
 .bubble{position:absolute;z-index:4;left:-30px;bottom:316px;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:.95rem;box-shadow:0 14px 30px -12px rgba(11,19,48,.35);white-space:nowrap}
 .bubble b{color:var(--green)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
 /* ticker */
 .ticker{border-block:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0}
-.ticker .track{display:flex;gap:44px;width:max-content;animation:tick 38s linear infinite}
-.ticker span{font-family:var(--display);font-weight:600;font-size:1.25rem;white-space:nowrap;display:inline-flex;align-items:center;gap:44px;color:var(--ink)}
-.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.ticker .track{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;max-width:var(--max);margin:0 auto;padding:0 24px}
+.ticker span{font-family:var(--display);font-weight:600;font-size:1.05rem;white-space:nowrap;display:inline-flex;align-items:center;gap:9px;color:var(--ink)}
+.ticker span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue)}
 @keyframes tick{to{transform:translateX(-50%)}}
 
 /* section */
@@ -105,7 +108,18 @@ section{padding:110px 0}
 .head h2{margin:14px 0 18px}
 
 /* why */
-.merge{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.merge{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;margin-top:8px}
+.merge .op{align-self:center;justify-self:center;width:40px;height:40px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.3rem;line-height:1;color:var(--blue)}
+.merge > *{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
+.merge .card.win{transform:scale(.94)}
+.merge > :nth-child(2){transition-delay:.2s}
+.merge > :nth-child(3){transition-delay:.35s}
+.merge > :nth-child(4){transition-delay:1s}
+.merge > :nth-child(5){transition-delay:1.15s}
+.merge.in > *,.merge.in .card.win{opacity:1;transform:none}
+.merge s{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 58%/0 2px no-repeat;transition:background-size .45s ease .6s}
+.merge .card:nth-child(3) s{transition-delay:.85s}
+.merge.in s{background-size:100% 2px}
 .merge .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
 .merge .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px;background:var(--sky)}
 .merge .card.win{background:var(--blue);color:#fff;border-color:transparent}
@@ -113,6 +127,29 @@ section{padding:110px 0}
 .merge .card p{color:var(--ink-2);margin-top:6px}
 .merge .card.win p{color:rgba(255,255,255,.82)}
 .merge .card s{opacity:.55}
+
+/* spot ratty */
+.spot{background:var(--paper);border:1px solid var(--line);border-radius:36px;padding:56px 64px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.spot h2{margin:14px 0 18px}
+.spot .stats{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 28px}
+.spot .stats div{background:var(--bg);border-radius:16px;padding:12px 18px;min-width:110px}
+.spot .stats small{display:block;font-size:.78rem;color:var(--ink-2);font-weight:500}
+.spot .stats b{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1.1}
+.spot-btn{background:var(--blue);color:#fff;border:0;font:600 1.05rem var(--body);padding:16px 28px;border-radius:14px;cursor:pointer;transition:transform .08s,background .2s;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.spot-btn:hover{background:var(--blue-2)}
+.spot-btn:active{transform:scale(.96)}
+.spot .msg{margin-top:14px;font-weight:600;min-height:1.6em;color:var(--ink-2)}
+.arena{--p:0;position:relative;height:440px;border-radius:28px;background:linear-gradient(160deg,#DCE6FF,#C4D4FF);overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.arena .ratty{position:absolute;left:50%;bottom:-10px;width:250px;transform:translateX(-50%);filter:drop-shadow(0 20px 20px rgba(11,19,48,.25));pointer-events:none}
+.arena .barbell{position:absolute;left:12%;right:12%;height:10px;top:calc(46% - var(--p) * 30%);background:#2A2E38;border-radius:6px;transition:top .12s ease-out;z-index:2}
+.arena .barbell::before,.arena .barbell::after{content:"";position:absolute;top:50%;width:22px;height:78px;background:var(--navy);border-radius:7px;transform:translateY(-50%);box-shadow:inset 0 0 0 3px var(--navy-2)}
+.arena .barbell::before{left:14px}
+.arena .barbell::after{right:14px}
+.arena .meter{position:absolute;right:18px;top:18px;bottom:18px;width:12px;border-radius:99px;background:rgba(255,255,255,.6);overflow:hidden}
+.arena .meter i{position:absolute;left:0;right:0;bottom:0;height:calc(var(--p) * 100%);background:var(--orange);border-radius:99px}
+.arena .pop{position:absolute;left:50%;top:10%;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--blue-2);opacity:0;z-index:3;pointer-events:none}
+.arena .pop.go{animation:pop .7s ease-out}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}20%{opacity:1;transform:translate(-50%,0) scale(1.05)}100%{opacity:0;transform:translate(-50%,-24px)}}
 
 /* features */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0}
@@ -199,7 +236,7 @@ details p{color:var(--ink-2);margin-top:10px;max-width:40em}
 .final{padding:40px 0 110px}
 .final .card{position:relative;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-2) 100%);color:#fff;border-radius:40px;padding:72px 64px;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center}
 .final .card::before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.08)}
-.final h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.final h2{font-size:clamp(2.4rem,5vw,4rem)}
 .final p{color:rgba(255,255,255,.82);font-size:1.15rem;margin:18px 0 30px;max-width:28em}
 .final .btn-store{background:#fff;color:#000}
 .final img{width:330px;margin:-40px -10px -72px 0;position:relative;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
@@ -214,9 +251,9 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker .track,.stage .ratty{animation:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.merge > *,.merge .card.win{opacity:1;transform:none;transition:none}.merge s{background-size:100% 2px;transition:none}.ticker .track,.stage .ratty{animation:none}html{scroll-behavior:auto}}
 
 /* responsive */
 @media (max-width:1060px){
@@ -226,7 +263,10 @@ footer a:hover{color:var(--ink)}
 @media (max-width:920px){
   nav .links{display:none}
   .nav-cta{margin-left:auto}
-  .hero .wrap,.feat,.priv,.faq,.eps .top{grid-template-columns:1fr}
+  .hero .wrap,.feat,.priv,.faq,.eps .top,.spot{grid-template-columns:1fr}
+  .spot{padding:40px 26px;border-radius:28px;gap:32px}
+  .arena{height:360px}
+  .arena .ratty{width:200px}
   .hero{padding-top:28px}
   .stage{height:540px;margin-top:10px;max-width:560px;width:100%;justify-self:center}
   .stage .p1{right:4%;--w:250px}
@@ -286,17 +326,14 @@ footer a:hover{color:var(--ink)}
 <header class="hero">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow">Free on iPhone</span>
-      <h1 style="margin-top:16px">Track the gym <span class="hl">and</span> the kitchen.</h1>
+      <h1>Track the gym <span class="hl">and</span> the kitchen.</h1>
       <p class="lede">Refined logs your workouts, food and body weight in one app, so you can finally see how they fit together. No switching apps. No subscription tricks.</p>
       <div class="cta-row">
         <a class="btn-store" href="https://apps.apple.com/gb/app/refined/id6746036339"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
         <a class="btn-ghost" href="#features">See what it does ↓</a>
       </div>
       <div class="proof">
-        <span><span class="stars">★★★★★</span> 5.0 on the App Store</span>
-        <span>🔒 Data stays on your phone</span>
-        <span>💸 Free</span>
+        <span class="rating"><span class="stars">★★★★★</span><b>5.0</b> on the App Store</span>
       </div>
     </div>
     <div class="stage rv" aria-hidden="true">
@@ -311,7 +348,6 @@ footer a:hover{color:var(--ink)}
 <div class="ticker" aria-hidden="true">
   <div class="track">
     <span>Workout templates</span><span>Live set logging</span><span>Barcode scanning</span><span>AI label scanning</span><span>Macros &amp; micronutrients</span><span>Progression charts</span><span>Supplements</span><span>Body weight trends</span>
-    <span>Workout templates</span><span>Live set logging</span><span>Barcode scanning</span><span>AI label scanning</span><span>Macros &amp; micronutrients</span><span>Progression charts</span><span>Supplements</span><span>Body weight trends</span>
   </div>
 </div>
 
@@ -323,9 +359,27 @@ footer a:hover{color:var(--ink)}
       <p class="lede">Workouts in one app, food in another, and constant switching to see the full picture. Refined puts it all in one place.</p>
     </div>
     <div class="merge">
-      <div class="card rv"><div class="ic">🏋️</div><h3><s>A workout app</s></h3><p>Sets, reps, templates, but no idea what you ate.</p></div>
-      <div class="card rv"><div class="ic">🥗</div><h3><s>A food app</s></h3><p>Meals, macros, barcodes, but no idea how you trained.</p></div>
-      <div class="card win rv"><div class="ic">✅</div><h3>Refined</h3><p>Workouts, food and body weight side by side, so progress finally makes sense.</p></div>
+      <div class="card"><div class="ic">🏋️</div><h3><s>A workout app</s></h3><p>Sets, reps, templates, but no idea what you ate.</p></div>
+      <span class="op" aria-hidden="true">+</span>
+      <div class="card"><div class="ic">🥗</div><h3><s>A food app</s></h3><p>Meals, macros, barcodes, but no idea how you trained.</p></div>
+      <span class="op" aria-hidden="true">=</span>
+      <div class="card win"><div class="ic">✅</div><h3>Refined</h3><p>Workouts, food and body weight side by side, so progress finally makes sense.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="spot" style="padding-top:20px">
+  <div class="wrap">
+    <div class="spot rv">
+      <div>
+        <span class="eyebrow">Mini game</span>
+        <h2>Spot Ratty.</h2>
+        <p class="lede">Ratty's going for five reps. Tap as fast as you can to push the bar up before it sinks back down.</p>
+        <div class="stats"><div><small>Reps</small><b id="sp-reps">0/5</b></div><div><small>Time</small><b id="sp-time">0.0s</b></div><div><small>Your best</small><b id="sp-best">–</b></div></div>
+        <button class="spot-btn" id="sp-btn" type="button">Spot Ratty</button>
+        <p class="msg" id="sp-msg" aria-live="polite">Tap the button or Ratty to start.</p>
+      </div>
+      <div class="arena" id="sp-arena" aria-hidden="true"><div class="barbell"></div><img class="ratty" src="assets/ratty/ratty-flex.webp" alt="" loading="lazy"><div class="meter"><i></i></div><div class="pop" id="sp-pop">Rep!</div></div>
     </div>
   </div>
 </section>
@@ -522,7 +576,7 @@ footer a:hover{color:var(--ink)}
   var nav=document.getElementById('nav');
   addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.rv').forEach(function(el,i){io.observe(el)});
+  document.querySelectorAll('.rv,.merge').forEach(function(el,i){io.observe(el)});
   document.querySelectorAll('.reel .ep').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms'});
   var dlg=document.getElementById('player'),vid=document.getElementById('vid');
   document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',function(){vid.src=b.dataset.src;if(dlg.showModal){dlg.showModal()}vid.play().catch(function(){})})});
@@ -530,6 +584,23 @@ footer a:hover{color:var(--ink)}
   dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('x'))close()});
   dlg.addEventListener('cancel',function(){vid.pause()});
   dlg.addEventListener('close',function(){vid.pause()});
+  var A=document.getElementById('sp-arena'),B=document.getElementById('sp-btn'),R=document.getElementById('sp-reps'),T=document.getElementById('sp-time'),BE=document.getElementById('sp-best'),M=document.getElementById('sp-msg'),P=document.getElementById('sp-pop');
+  var GOAL=5,p=0,reps=0,t0=0,last=0,run=false,done=false,doneAt=0,best=null;
+  try{best=parseFloat(localStorage.getItem('spotRattyBest'))||null}catch(e){}
+  if(best)BE.textContent=best.toFixed(1)+'s';
+  function draw(){A.style.setProperty('--p',p.toFixed(3))}
+  function loop(now){if(!run)return;var dt=(now-last)/1000;last=now;p=Math.max(0,p-dt*.35);draw();T.textContent=((now-t0)/1000).toFixed(1)+'s';requestAnimationFrame(loop)}
+  function tap(){
+    var now=performance.now();
+    if(done){if(now-doneAt<900)return;done=false;reps=0;p=0;R.textContent='0/'+GOAL;T.textContent='0.0s';B.textContent='Spot Ratty';M.textContent='Tap the button or Ratty to start.';draw();return}
+    if(!run){run=true;t0=last=now;M.textContent='Keep going!';requestAnimationFrame(loop)}
+    p+=.14;
+    if(p>=1){p=0;reps++;R.textContent=reps+'/'+GOAL;P.classList.remove('go');void P.offsetWidth;P.classList.add('go');
+      if(reps>=GOAL){run=false;done=true;doneAt=now;var s=(now-t0)/1000,nb=!best||s<best;T.textContent=s.toFixed(1)+'s';
+        if(nb){best=s;try{localStorage.setItem('spotRattyBest',s)}catch(e){}BE.textContent=s.toFixed(1)+'s'}
+        M.textContent=(nb?'New best! ':'')+'Five reps in '+s.toFixed(1)+'s. Use Refined to track your progress.';B.textContent='Go again'}}
+    draw()}
+  B.addEventListener('click',tap);A.addEventListener('click',tap);
   var g=document.getElementById('gallery');
   document.querySelectorAll('.arrows button').forEach(function(b){b.addEventListener('click',function(){g.scrollBy({left:+b.dataset.dir*300,behavior:'smooth'})})});
 })();
