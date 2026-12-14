@@ -254,7 +254,7 @@ footer a{text-decoration:none}
 footer a:hover{color:var(--ink)}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.merge > *,.merge .card.win{opacity:1;transform:none;transition:none}.merge s{background-size:100% 2px;transition:none}.ticker .track,.stage .ratty{animation:none}html{scroll-behavior:auto}}
 
@@ -338,7 +338,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="stage rv" aria-hidden="true">
       <div class="phone p2"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/progression-620.jpg" srcset="assets/app/progression-320.jpg 320w, assets/app/progression-620.jpg 620w, assets/app/progression-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt=""></div></div>
-      <div class="phone p1"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/food-diary-620.jpg" srcset="assets/app/food-diary-320.jpg 320w, assets/app/food-diary-620.jpg 620w, assets/app/food-diary-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt=""></div></div>
+      <div class="phone p1"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img fetchpriority="high" src="assets/app/food-diary-620.jpg" srcset="assets/app/food-diary-320.jpg 320w, assets/app/food-diary-620.jpg 620w, assets/app/food-diary-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt=""></div></div>
       <div class="bubble">Breakfast logged <b>✓</b></div>
       <img class="ratty" src="assets/ratty/ratty-flex.webp" alt="">
     </div>
@@ -419,8 +419,8 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="visual rv">
         <div class="blob" style="background:linear-gradient(160deg,#DCE6FF,#C4D4FF)"></div>
-        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/workout-history-620.jpg" srcset="assets/app/workout-history-320.jpg 320w, assets/app/workout-history-620.jpg 620w, assets/app/workout-history-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Workout history showing a leg session with weight lifted, duration and every set" loading="lazy"></div></div>
-        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/muscle-radar-620.jpg" srcset="assets/app/muscle-radar-320.jpg 320w, assets/app/muscle-radar-620.jpg 620w, assets/app/muscle-radar-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Radar chart of training sets by muscle group" loading="lazy"></div></div>
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/workout-history-620.jpg" srcset="assets/app/workout-history-320.jpg 320w, assets/app/workout-history-620.jpg 620w, assets/app/workout-history-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Workout history showing a leg session with weight lifted, duration and every set" decoding="async"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/muscle-radar-620.jpg" srcset="assets/app/muscle-radar-320.jpg 320w, assets/app/muscle-radar-620.jpg 620w, assets/app/muscle-radar-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Radar chart of training sets by muscle group" decoding="async"></div></div>
       </div>
     </div>
 
@@ -438,9 +438,9 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="visual rv">
         <div class="blob"></div>
-        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/label-scan-620.jpg" srcset="assets/app/label-scan-320.jpg 320w, assets/app/label-scan-620.jpg 620w, assets/app/label-scan-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Label scan reading calories, protein, carbs and fat from a photo of a cereal box" loading="lazy"></div></div>
-        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/micronutrients-620.jpg" srcset="assets/app/micronutrients-320.jpg 320w, assets/app/micronutrients-620.jpg 620w, assets/app/micronutrients-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Nutrient breakdown with protein, carbs, fat and vitamins against daily targets" loading="lazy"></div></div>
-        <img class="mascot" src="assets/ratty/ratty-phone.webp" alt="" style="right:-10px;bottom:-20px" loading="lazy">
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/label-scan-620.jpg" srcset="assets/app/label-scan-320.jpg 320w, assets/app/label-scan-620.jpg 620w, assets/app/label-scan-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Label scan reading calories, protein, carbs and fat from a photo of a cereal box" decoding="async"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/micronutrients-620.jpg" srcset="assets/app/micronutrients-320.jpg 320w, assets/app/micronutrients-620.jpg 620w, assets/app/micronutrients-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Nutrient breakdown with protein, carbs, fat and vitamins against daily targets" decoding="async"></div></div>
+        <img class="mascot" src="assets/ratty/ratty-phone.webp" alt="" style="right:-10px;bottom:-20px" decoding="async">
       </div>
     </div>
 
@@ -458,9 +458,9 @@ footer a:hover{color:var(--ink)}
       </div>
       <div class="visual rv">
         <div class="blob" style="background:linear-gradient(160deg,#DDF6EA,#BEEBD5)"></div>
-        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/body-tracker-620.jpg" srcset="assets/app/body-tracker-320.jpg 320w, assets/app/body-tracker-620.jpg 620w, assets/app/body-tracker-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Body tracker with a 90-day weight chart" loading="lazy"></div></div>
-        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/consistency-620.jpg" srcset="assets/app/consistency-320.jpg 320w, assets/app/consistency-620.jpg 620w, assets/app/consistency-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Consistency calendar showing the days trained" loading="lazy"></div></div>
-        <img class="mascot" src="assets/ratty/ratty-sit.webp" alt="" style="left:-6px;bottom:-24px;width:150px" loading="lazy">
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/body-tracker-620.jpg" srcset="assets/app/body-tracker-320.jpg 320w, assets/app/body-tracker-620.jpg 620w, assets/app/body-tracker-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Body tracker with a 90-day weight chart" decoding="async"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/consistency-620.jpg" srcset="assets/app/consistency-320.jpg 320w, assets/app/consistency-620.jpg 620w, assets/app/consistency-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Consistency calendar showing the days trained" decoding="async"></div></div>
+        <img class="mascot" src="assets/ratty/ratty-sit.webp" alt="" style="left:-6px;bottom:-24px;width:150px" decoding="async">
       </div>
     </div>
   </div>
@@ -589,7 +589,7 @@ footer a:hover{color:var(--ink)}
 (function(){
   var nav=document.getElementById('nav');
   addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px 25% 0px'});
   document.querySelectorAll('.rv,.merge').forEach(function(el,i){io.observe(el)});
   document.querySelectorAll('.reel .ep').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms'});
   var dlg=document.getElementById('player'),vid=document.getElementById('vid');
