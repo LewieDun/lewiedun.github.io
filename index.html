@@ -174,9 +174,10 @@ section{padding:110px 0}
 .feat.band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;background:var(--wash),var(--img) center/cover no-repeat}
 .feat.band.gym{--img:url(assets/bg/gym.jpg);--wash:linear-gradient(90deg,rgba(243,244,248,.96) 0%,rgba(243,244,248,.9) 38%,rgba(243,244,248,.45) 62%,rgba(243,244,248,.2) 100%)}
 .feat.band.kitchen{--img:url(assets/bg/kitchen.jpg);--wash:linear-gradient(270deg,rgba(243,244,248,.96) 0%,rgba(243,244,248,.9) 38%,rgba(243,244,248,.45) 62%,rgba(243,244,248,.2) 100%)}
+.feat.band.body{--img:url(assets/bg/bathroom.jpg);--wash:linear-gradient(90deg,rgba(243,244,248,.96) 0%,rgba(243,244,248,.9) 38%,rgba(243,244,248,.3) 62%,rgba(243,244,248,0) 100%)}
 .feat.band + .feat{border-top:0}
 .feat.band .blob{display:none}
-@media (max-width:920px){.feat.band.gym,.feat.band.kitchen{--wash:linear-gradient(180deg,rgba(243,244,248,.95) 0%,rgba(243,244,248,.9) 45%,rgba(243,244,248,.35) 75%,rgba(243,244,248,.25) 100%)}.feat.band{padding:64px 0}}
+@media (max-width:920px){.feat.band.gym,.feat.band.kitchen,.feat.band.body{--wash:linear-gradient(180deg,rgba(243,244,248,.95) 0%,rgba(243,244,248,.9) 45%,rgba(243,244,248,.35) 75%,rgba(243,244,248,.25) 100%)}.feat.band{padding:64px 0}}
 
 /* episodes */
 .eps{background:var(--navy);color:#fff;position:relative;overflow:hidden}
@@ -439,7 +440,7 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
 
-    <div class="feat">
+    <div class="feat band body">
       <div class="copy rv">
         <span class="tag" style="background:#D8F5E8;color:#0F7A4F">Body &amp; progress</span>
         <h3>See the trend, not just today's number.</h3>
