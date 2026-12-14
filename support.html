@@ -9,7 +9,7 @@
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1B6BCD"/><text x="50" y="66" font-family="sans-serif" font-size="46" font-weight="600" fill="#fff" text-anchor="middle">R</text></svg></template>
 <x-dc>
 <helmet>
-<title>Support – Refine</title>
+<title>Support – Refined</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
@@ -32,8 +32,8 @@ a:hover{color:var(--text)}
 <a href="#main" style="position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;text-decoration:none" style-focus="top:12px">Skip to content</a>
 <header style="position:sticky;top:0;z-index:50;background:var(--nav);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-bottom:1px solid var(--line)">
   <nav aria-label="Main" style="max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,40px);height:64px;display:flex;align-items:center;gap:28px">
-    <a href="index.html" aria-label="Refine home" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none">
-      <span style="font-size:21px;font-weight:600;letter-spacing:-0.02em">Refine</span>
+    <a href="index.html" aria-label="Refined home" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none">
+      <span style="font-size:21px;font-weight:600;letter-spacing:-0.02em">Refined</span>
     </a>
     <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
       <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;gap:2px">
@@ -88,7 +88,7 @@ a:hover{color:var(--text)}
         <span style="width:52px;height:52px;border-radius:16px;background:var(--chip-lav);color:var(--lav);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:28px">chat_bubble</span></span>
         <div style="display:flex;flex-direction:column;gap:6px">
           <h2 id="inapp-title" style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Feedback in the app</h2>
-          <p style="color:var(--muted);text-wrap:pretty">There's also a feedback option inside Refine. It's handy for reporting a bug right when it happens.</p>
+          <p style="color:var(--muted);text-wrap:pretty">There's also a feedback option inside Refined. It's handy for reporting a bug right when it happens.</p>
         </div>
       </section>
     </div>
@@ -101,8 +101,8 @@ a:hover{color:var(--text)}
     </div>
     <div style="flex:2 1 480px;min-width:0;border-top:1px solid var(--line)">
       <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq1 }}" aria-expanded="{{ q1 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Where can I download Refine?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi1 }}</span></span></button></h3>
-        <sc-if value="{{ q1 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Refine is on the <a href="{{ appStoreUrl }}" target="_blank" rel="noopener">App Store</a> for iPhone.</p></sc-if>
+        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq1 }}" aria-expanded="{{ q1 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Where can I download Refined?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi1 }}</span></span></button></h3>
+        <sc-if value="{{ q1 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Refined is on the <a href="{{ appStoreUrl }}" target="_blank" rel="noopener">App Store</a> for iPhone.</p></sc-if>
       </div>
       <div style="border-bottom:1px solid var(--line)">
         <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq2 }}" aria-expanded="{{ q2 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">What should I put in a bug report?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi2 }}</span></span></button></h3>
@@ -117,8 +117,8 @@ a:hover{color:var(--text)}
         <sc-if value="{{ q4 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">See <a href="privacy.html#deleting-your-account">Deleting your account</a> in the privacy policy, or email us and we'll take care of it.</p></sc-if>
       </div>
       <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq5 }}" aria-expanded="{{ q5 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Is Refine on Android?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi5 }}</span></span></button></h3>
-        <sc-if value="{{ q5 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Not yet. Android is planned. For now, Refine is iPhone only.</p></sc-if>
+        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq5 }}" aria-expanded="{{ q5 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Is Refined on Android?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi5 }}</span></span></button></h3>
+        <sc-if value="{{ q5 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Not yet. Android is planned. For now, Refined is iPhone only.</p></sc-if>
       </div>
     </div>
   </section>
@@ -127,7 +127,7 @@ a:hover{color:var(--text)}
 <footer style="border-top:1px solid var(--line)">
   <div style="max-width:1160px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px">
     <div style="display:flex;flex-direction:column;gap:4px">
-      <span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Refine</span>
+      <span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Refined</span>
       <span style="font-size:14px;color:var(--muted)">Training and nutrition, in one app.</span>
     </div>
     <nav aria-label="Footer">
@@ -136,7 +136,7 @@ a:hover{color:var(--text)}
         <li><a href="support.html" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;color:var(--accent);text-decoration:none;font-size:15px" style-hover="color:var(--accent)">Support / Contact</a></li>
       </ul>
     </nav>
-    <p style="font-size:14px;color:var(--muted)">© 2026 Refine</p>
+    <p style="font-size:14px;color:var(--muted)">© 2026 Refined</p>
   </div>
 </footer>
 </x-dc>

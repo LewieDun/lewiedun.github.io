@@ -1,416 +1,538 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>Refined – Workouts, food and weight in one free iPhone app</title>
+<meta name="description" content="Refined tracks your workouts, food and body weight in one free iPhone app. Templates and live logging, barcode and label scanning, macros and micronutrients, progress charts. Your data stays on your phone.">
+<meta name="theme-color" content="#F3F4F8">
+<link rel="icon" href="assets/app-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/app-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://refinemobile.com/">
+<meta property="og:title" content="Refined – Track the gym and the kitchen in one app">
+<meta property="og:description" content="Workouts, food and body weight in one free iPhone app. Starring Ratty, the gym rat who tracks everything.">
+<meta property="og:image" content="https://refinemobile.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6746036339">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-weight:600;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-weight:800;font-display:swap;src:url(assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+:root{
+  --bg:#F3F4F8; --paper:#FFFFFF; --ink:#0E1424; --ink-2:#4A5168; --line:rgba(14,20,36,.09);
+  --blue:#2457D6; --blue-2:#1B3FA8; --sky:#DCE6FF; --navy:#0B1330; --navy-2:#141E44;
+  --orange:#FF7A1A; --green:#1FA971;
+  --r:22px; --max:1180px;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:Inter,system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.025em;line-height:1.02}
+h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+h3{font-size:1.5rem;letter-spacing:-.015em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.eyebrow::before{content:"";width:18px;height:3px;border-radius:3px;background:currentColor}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:34em}
+
+/* buttons */
+.btn-store{display:inline-flex;align-items:center;gap:12px;background:#000;color:#fff;text-decoration:none;border-radius:14px;padding:11px 22px 11px 18px;transition:transform .2s,box-shadow .2s;box-shadow:0 8px 24px -10px rgba(0,0,0,.5)}
+.btn-store:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.55)}
+.btn-store svg{width:26px;height:26px;flex:none}
+.btn-store small{display:block;font-size:.7rem;line-height:1.1;opacity:.85}
+.btn-store strong{display:block;font-size:1.22rem;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:14px 18px;border-radius:14px;color:var(--ink)}
+.btn-ghost:hover{background:rgba(14,20,36,.06)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);background:rgba(243,244,248,.78);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;height:68px;gap:28px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.brand img{width:34px;height:34px;border-radius:9px}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--ink-2);padding:8px 12px;border-radius:10px}
+nav .links a:hover{color:var(--ink);background:rgba(14,20,36,.05)}
+.nav-cta{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:10px 18px;border-radius:12px}
+.nav-cta:hover{background:var(--blue-2)}
+
+/* phone frame */
+.phone{position:relative;width:var(--w,280px);aspect-ratio:710/1536;padding:calc(var(--w,280px)*.035);background:#0B0D12;border-radius:calc(var(--w,280px)*.165);box-shadow:inset 0 0 0 2px #2A2E38,0 40px 80px -30px rgba(11,19,48,.45),0 18px 36px -18px rgba(11,19,48,.35)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:calc(var(--w,280px)*.13);overflow:hidden;background:#F5F5F5}
+.phone .screen img{width:100%;height:100%;object-fit:cover}
+.phone .screen::before{content:"";position:absolute;top:calc(var(--w,280px)*.03);left:50%;transform:translateX(-50%);width:31%;height:calc(var(--w,280px)*.085);background:#000;border-radius:99px;z-index:2}
+.phone .sb{position:absolute;inset:0 0 auto 0;height:calc(var(--w,280px)*.15);display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--w,280px)*.085) 0 calc(var(--w,280px)*.1);z-index:1;font:600 calc(var(--w,280px)*.05)/1 var(--body);color:#000;letter-spacing:-.01em}
+.phone .sb svg{height:calc(var(--w,280px)*.042);width:auto}
+
+/* hero */
+.hero{position:relative;padding:56px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:820px;height:820px;right:-180px;top:-160px;background:radial-gradient(closest-side,#C9D8FF 0%,rgba(201,216,255,.55) 45%,rgba(243,244,248,0) 100%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,6.4vw,5.4rem)}
+.hero h1 .hl{color:var(--blue);position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.14em;background:var(--orange);border-radius:4px;z-index:-1;opacity:.9}
+.hero .lede{margin:24px 0 32px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.proof{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:30px;color:var(--ink-2);font-size:.92rem;font-weight:500}
+.proof span{display:inline-flex;align-items:center;gap:7px}
+.stars{color:#F5A300;letter-spacing:1px}
+.stage{position:relative;height:620px}
+.stage .p1{position:absolute;right:10px;top:10px;--w:290px;transform:rotate(3deg)}
+.stage .p2{position:absolute;right:230px;top:80px;--w:245px;transform:rotate(-7deg)}
+.stage .ratty{position:absolute;left:-50px;bottom:-24px;width:250px;z-index:3;filter:drop-shadow(0 24px 22px rgba(11,19,48,.28));animation:bob 5s ease-in-out infinite}
+.bubble{position:absolute;z-index:4;left:-30px;bottom:316px;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:.95rem;box-shadow:0 14px 30px -12px rgba(11,19,48,.35);white-space:nowrap}
+.bubble b{color:var(--green)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--paper);overflow:hidden;padding:16px 0}
+.ticker .track{display:flex;gap:44px;width:max-content;animation:tick 38s linear infinite}
+.ticker span{font-family:var(--display);font-weight:600;font-size:1.25rem;white-space:nowrap;display:inline-flex;align-items:center;gap:44px;color:var(--ink)}
+.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section */
+section{padding:110px 0}
+.head{max-width:760px;margin-bottom:56px}
+.head h2{margin:14px 0 18px}
+
+/* why */
+.merge{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+.merge .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.merge .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:18px;background:var(--sky)}
+.merge .card.win{background:var(--blue);color:#fff;border-color:transparent}
+.merge .card.win .ic{background:rgba(255,255,255,.16)}
+.merge .card p{color:var(--ink-2);margin-top:6px}
+.merge .card.win p{color:rgba(255,255,255,.82)}
+.merge .card s{opacity:.55}
+
+/* features */
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px 0}
+.feat + .feat{border-top:1px solid var(--line)}
+.feat.flip .copy{order:2}
+.feat .visual{position:relative;display:flex;justify-content:center;gap:0;min-height:560px;align-items:center}
+.feat .visual .a{--w:270px;z-index:2}
+.feat .visual .b{--w:230px;margin-left:-70px;transform:translateY(46px) rotate(5deg);z-index:1}
+.feat .visual .blob{position:absolute;inset:8% 4%;border-radius:40px;z-index:0}
+.feat .visual > :not(.blob){position:relative}
+.feat .visual .mascot{position:absolute;z-index:3;width:170px;filter:drop-shadow(0 16px 16px rgba(11,19,48,.25))}
+.feat .tag{display:inline-block;font-weight:600;font-size:.82rem;padding:6px 12px;border-radius:99px;background:var(--sky);color:var(--blue-2)}
+.feat h3{font-size:clamp(2rem,3.6vw,2.9rem);margin:16px 0 14px}
+.feat ul{list-style:none;margin-top:26px;display:grid;gap:14px}
+.feat li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.feat li i{width:28px;height:28px;border-radius:9px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-style:normal;color:var(--blue);font-weight:800;font-size:.85rem;margin-top:1px}
+.feat li b{display:block;font-weight:600}
+.feat li span{color:var(--ink-2);font-size:.96rem}
+
+/* episodes */
+.eps{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.eps::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-420px;background:radial-gradient(closest-side,rgba(36,87,214,.55),rgba(11,19,48,0));}
+.eps .wrap{position:relative}
+.eps .eyebrow{color:#8FB0FF}
+.eps .lede{color:rgba(255,255,255,.74)}
+.eps .top{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:48px}
+.eps .top img{width:250px;justify-self:end;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+.cast{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.cast span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:99px;padding:7px 14px;font-size:.9rem}
+.cast b{font-weight:600}
+.reel{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ep{position:relative;aspect-ratio:9/16;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;border:0;color:#fff;text-align:left;font:inherit;transition:transform .25s}
+.ep:hover{transform:translateY(-6px)}
+.ep img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.ep:hover img{transform:scale(1.04)}
+.ep::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.85))}
+.ep .play{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:2}
+.ep .play svg{width:14px;margin-left:3px}
+.ep .t{position:absolute;left:14px;right:14px;bottom:14px;z-index:2}
+.ep .t b{display:block;font-family:var(--display);font-weight:800;font-size:1.08rem;line-height:1.15}
+.ep .t small{opacity:.75;font-size:.8rem}
+.follow{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.follow a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;background:#fff;color:var(--navy);font-weight:600;padding:12px 18px;border-radius:14px}
+.follow a:hover{background:var(--sky)}
+.follow svg{width:20px;height:20px}
+dialog{border:0;background:transparent;padding:0;max-width:none;max-height:none;margin:auto}
+dialog::backdrop{background:rgba(5,8,20,.86);backdrop-filter:blur(6px)}
+dialog video{height:min(86vh,860px);aspect-ratio:9/16;border-radius:22px;background:#000}
+dialog .x{position:fixed;top:18px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:1.5rem;cursor:pointer}
+
+/* gallery */
+.gallery{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(24px,calc((100vw - var(--max))/2 + 24px)) 40px;scroll-padding:0 max(24px,calc((100vw - var(--max))/2 + 24px));scrollbar-width:none;max-width:100%}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{scroll-snap-align:center;flex:none;display:grid;justify-items:center;gap:16px}
+.gallery figure .phone{--w:240px}
+.gallery figcaption{font-weight:600;font-size:.95rem}
+.gallery figcaption span{display:block;font-weight:400;color:var(--ink-2);font-size:.85rem;text-align:center}
+.g-head{display:flex;align-items:end;justify-content:space-between;gap:24px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-size:1.2rem}
+.arrows button:hover{background:var(--sky)}
+
+/* privacy */
+.priv{background:var(--paper);border-radius:36px;padding:64px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;border:1px solid var(--line)}
+.priv .lock{width:58px;height:58px;border-radius:18px;background:var(--blue);display:grid;place-items:center;margin-bottom:24px}
+.priv h2{margin-bottom:16px}
+.priv .lists{display:grid;gap:14px}
+.priv .box{border-radius:20px;padding:22px;background:var(--bg)}
+.priv .box h4{font-size:.95rem;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.88rem;font-weight:500}
+.priv a.more{display:inline-block;margin-top:20px;font-weight:600;color:var(--blue)}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}
+details{border-bottom:1px solid var(--line);padding:22px 0}
+details summary{list-style:none;cursor:pointer;font-weight:600;font-size:1.12rem;display:flex;justify-content:space-between;gap:20px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";font-family:var(--display);font-size:1.6rem;line-height:1;color:var(--blue);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--ink-2);margin-top:10px;max-width:40em}
+
+/* final */
+.final{padding:40px 0 110px}
+.final .card{position:relative;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-2) 100%);color:#fff;border-radius:40px;padding:72px 64px;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:center}
+.final .card::before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.08)}
+.final h2{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.final p{color:rgba(255,255,255,.82);font-size:1.15rem;margin:18px 0 30px;max-width:28em}
+.final .btn-store{background:#fff;color:#000}
+.final img{width:330px;margin:-40px -10px -72px 0;position:relative;filter:drop-shadow(0 30px 30px rgba(0,0,0,.35))}
+.final .note{margin-top:18px;font-size:.9rem;color:rgba(255,255,255,.72)}
+
+footer{border-top:1px solid var(--line);padding:40px 0 56px;color:var(--ink-2);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+footer .brand{color:var(--ink);font-size:1.1rem}
+footer .brand img{width:28px;height:28px}
+footer nav{all:unset;display:flex;flex-wrap:wrap;gap:22px;margin-left:auto}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ticker .track,.stage .ratty{animation:none}html{scroll-behavior:auto}}
+
+/* responsive */
+@media (max-width:1060px){
+  .reel{grid-template-columns:repeat(6,minmax(180px,1fr));overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+  .ep{scroll-snap-align:start}
+}
+@media (max-width:920px){
+  nav .links{display:none}
+  .nav-cta{margin-left:auto}
+  .hero .wrap,.feat,.priv,.faq,.eps .top{grid-template-columns:1fr}
+  .hero{padding-top:28px}
+  .stage{height:540px;margin-top:10px;max-width:560px;width:100%;justify-self:center}
+  .stage .p1{right:4%;--w:250px}
+  .stage .p2{right:auto;left:6%;top:70px;--w:215px}
+  .stage .ratty{left:0;width:210px;bottom:-14px}
+  .bubble{left:6px;bottom:276px}
+  .feat.flip .copy{order:0}
+  .feat{gap:36px}
+  .feat .visual{min-height:500px}
+  .merge{grid-template-columns:1fr}
+  .eps .top img{display:none}
+  .priv{padding:40px 26px;border-radius:28px}
+  .final .card{grid-template-columns:1fr;padding:48px 28px 0;text-align:left}
+  .final img{width:240px;margin:10px auto -6px}
+  section{padding:80px 0}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .stage{height:460px}
+  .stage .p1{--w:200px;right:0}
+  .stage .p2{--w:170px;left:0;top:60px}
+  .stage .ratty{width:165px;left:-10px}
+  .bubble{bottom:212px;left:0;font-size:.82rem;padding:8px 12px}
+  .feat .visual .a{--w:215px}
+  .feat .visual .b{--w:180px;margin-left:-60px}
+  .feat .visual{min-height:440px}
+  .feat .visual .mascot{width:120px}
+  .gallery figure .phone{--w:210px}
+}
+</style>
 </head>
 <body>
-<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1B6BCD"/><text x="50" y="66" font-family="sans-serif" font-size="46" font-weight="600" fill="#fff" text-anchor="middle">R</text></svg></template>
-<x-dc>
-<helmet>
-<title>Refine – Your training and nutrition, in one app</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Refine is an iPhone app for tracking workouts, food and body weight in one place. Free on the App Store.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&amp;display=block" rel="stylesheet">
-<script>try{if(localStorage.getItem('refine-theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
-<style>
-html{--bg:#17171A;--surface:#222228;--surface-2:#2B2B33;--line:rgba(255,255,255,.09);--text:#F2F2F2;--muted:#ABABB5;--accent:#3DB5F5;--lav:#9880E5;--chip-blue:rgba(61,181,245,.12);--chip-lav:rgba(152,128,229,.16);--phone:#0B0B0D;--nav:rgba(23,23,26,.8);color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:80px}
-html[data-theme="light"]{--bg:#F2F2F2;--surface:#FFFFFF;--surface-2:#E8E8ED;--line:rgba(23,23,26,.1);--text:#17171A;--muted:#55555F;--accent:#1B6BCD;--lav:#5A3CB8;--chip-blue:#DCE8F8;--chip-lav:#DFD8F7;--phone:#17171A;--nav:rgba(242,242,242,.82);color-scheme:light}
-*,*::before,*::after{box-sizing:border-box}
-html,body,#dc-root,#dc-root > .sc-host{height:auto;min-height:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Aptos,"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-h1,h2,h3,p,figure,dl,dd{margin:0}
-a{color:var(--accent);text-underline-offset:3px}
-a:hover{color:var(--text)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
-</helmet>
-<a href="#main" style="position:fixed;left:16px;top:-80px;z-index:100;padding:12px 18px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;text-decoration:none" style-focus="top:12px">Skip to content</a>
-<header style="position:sticky;top:0;z-index:50;background:var(--nav);-webkit-backdrop-filter:saturate(1.5) blur(18px);backdrop-filter:saturate(1.5) blur(18px);border-bottom:1px solid var(--line)">
-  <nav aria-label="Main" style="max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,40px);height:64px;display:flex;align-items:center;gap:28px">
-    <a href="#top" aria-label="Refine, back to top" style="display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none">
-      <span style="font-size:21px;font-weight:600;letter-spacing:-0.02em">Refine</span>
-    </a>
-    <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-      <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;gap:2px">
-        <li><a href="#features" style="display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px" style-hover="color:var(--text);background:var(--surface)">Features</a></li>
-        <li><a href="#privacy" style="display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px" style-hover="color:var(--text);background:var(--surface)">Privacy</a></li>
-        <li><a href="#faq" style="display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px" style-hover="color:var(--text);background:var(--surface)">FAQ</a></li>
-        <li><a href="support.html" style="display:block;padding:8px 12px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:15px" style-hover="color:var(--text);background:var(--surface)">Support</a></li>
-      </ul>
-    </sc-if>
-    <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
-      <button type="button" onClick="{{ toggleTheme }}" aria-label="{{ themeLabel }}" title="{{ themeLabel }}" style="width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0" style-hover="background:var(--surface)"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:21px">{{ themeIcon }}</span></button>
-      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
-        <a href="{{ appStoreUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;font-size:15px;text-decoration:none" style-hover="background:#10498F;color:#FFFFFF">Get the app</a>
-      </sc-if>
-      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
-        <button type="button" onClick="{{ toggleMenu }}" aria-expanded="{{ menuOpen }}" aria-controls="mobile-menu" aria-label="{{ menuLabel }}" style="width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">{{ menuIcon }}</span></button>
-      </sc-if>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="apple" viewBox="0 0 384 512"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></symbol>
+  <symbol id="sb" viewBox="0 0 68 12"><g fill="#000"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="4.5" y="6" width="3" height="6" rx=".8"/><rect x="9" y="3.5" width="3" height="8.5" rx=".8"/><rect x="13.5" y="1" width="3" height="11" rx=".8"/><path d="M29 2.2c2.6 0 5 1 6.8 2.7l1.2-1.2A11.3 11.3 0 0 0 29 .5a11.3 11.3 0 0 0-8 3.2l1.2 1.2A9.6 9.6 0 0 1 29 2.2zm0 3.4c1.7 0 3.2.6 4.4 1.7l1.2-1.2A8 8 0 0 0 29 3.9a8 8 0 0 0-5.6 2.2l1.2 1.2A6.3 6.3 0 0 1 29 5.6zm0 3.4c.8 0 1.4.3 2 .8L29 11.8 27 9.8c.6-.5 1.2-.8 2-.8z"/><rect x="42" y="1" width="22" height="10.5" rx="3" fill="none" stroke="#000" stroke-opacity=".4"/><rect x="43.6" y="2.6" width="18.8" height="7.3" rx="1.8"/><path d="M65.4 4.4v3.7c.8-.3 1.3-1 1.3-1.9 0-.8-.5-1.5-1.3-1.8z" fill-opacity=".45"/></g></symbol>
+  <symbol id="tiktok" viewBox="0 0 24 24"><path fill="currentColor" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+  <symbol id="insta" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+</svg>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/app-icon.svg" alt="">Refined</a>
+    <div class="links">
+      <a href="#features">Features</a>
+      <a href="#episodes">Meet Ratty</a>
+      <a href="#screens">Screens</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
     </div>
-  </nav>
-  <sc-if value="{{ menuOpenNarrow }}" hint-placeholder-val="{{ false }}">
-    <div id="mobile-menu" style="border-top:1px solid var(--line);padding:8px clamp(20px,5vw,40px) 20px;display:flex;flex-direction:column">
-      <a href="#features" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;color:var(--text);text-decoration:none;font-size:19px;border-bottom:1px solid var(--line)">Features</a>
-      <a href="#privacy" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;color:var(--text);text-decoration:none;font-size:19px;border-bottom:1px solid var(--line)">Privacy</a>
-      <a href="#faq" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;color:var(--text);text-decoration:none;font-size:19px;border-bottom:1px solid var(--line)">FAQ</a>
-      <a href="support.html" style="display:flex;align-items:center;min-height:52px;color:var(--text);text-decoration:none;font-size:19px">Support</a>
-      <a href="{{ appStoreUrl }}" target="_blank" rel="noopener" style="margin-top:12px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;font-size:17px;text-decoration:none">Download on the App Store</a>
+    <a class="nav-cta" href="https://apps.apple.com/gb/app/refined/id6746036339">Get the app</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<header class="hero">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Free on iPhone</span>
+      <h1 style="margin-top:16px">Track the gym <span class="hl">and</span> the kitchen.</h1>
+      <p class="lede">Refined logs your workouts, food and body weight in one app, so you can finally see how they fit together. No switching apps. No subscription tricks.</p>
+      <div class="cta-row">
+        <a class="btn-store" href="https://apps.apple.com/gb/app/refined/id6746036339"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+        <a class="btn-ghost" href="#features">See what it does ↓</a>
+      </div>
+      <div class="proof">
+        <span><span class="stars">★★★★★</span> 5.0 on the App Store</span>
+        <span>🔒 Data stays on your phone</span>
+        <span>💸 Free</span>
+      </div>
     </div>
-  </sc-if>
+    <div class="stage rv" aria-hidden="true">
+      <div class="phone p2"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/progression.jpg" alt=""></div></div>
+      <div class="phone p1"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/food-diary.jpg" alt=""></div></div>
+      <div class="bubble">Breakfast logged <b>✓</b></div>
+      <img class="ratty" src="assets/ratty/ratty-flex.webp" alt="">
+    </div>
+  </div>
 </header>
 
-<main id="main">
-  <section id="top" data-screen-label="Hero" aria-labelledby="hero-title" style="max-width:1160px;margin:0 auto;padding:clamp(40px,8vw,96px) clamp(20px,5vw,40px) clamp(72px,10vw,120px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(56px,6vw,80px)">
-    <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:24px">
-      <h1 id="hero-title" style="font-size:clamp(42px,7.4vw,78px);line-height:1.02;letter-spacing:-0.035em;font-weight:600;text-wrap:balance">Your training and nutrition, <span style="font-weight:300;color:var(--accent)">in one app.</span></h1>
-      <p style="font-size:clamp(18px,2.2vw,21px);line-height:1.5;color:var(--muted);max-width:34ch;text-wrap:pretty">Track your workouts, food and weight together, so you can see how they fit without switching apps.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-        <a href="{{ appStoreUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;font-size:17px;text-decoration:none" style-hover="background:#10498F;color:#FFFFFF">Download on the App Store<span class="material-symbols-rounded" aria-hidden="true" style="font-size:20px">arrow_outward</span></a>
-        <a href="#features" style="display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid var(--line);color:var(--text);font-weight:600;font-size:17px;text-decoration:none" style-hover="background:var(--surface);color:var(--text)">See features</a>
-      </div>
-      <p style="font-size:15px;color:var(--muted)">Free on iPhone. Android is planned.</p>
-    </div>
-    <div style="flex:1 1 320px;position:relative;display:flex;justify-content:center">
-      <div aria-hidden="true" style="position:absolute;inset:-6% -10%;background:radial-gradient(closest-side,rgba(27,107,205,.30),rgba(107,75,205,.10) 60%,transparent);pointer-events:none"></div>
-      <div style="position:relative;width:min(460px,100%);aspect-ratio:1/1.25">
-        <div style="position:absolute;top:0;left:0;margin-top:0%;width:70%;aspect-ratio:906/1000;z-index:1;border-radius:clamp(20px,4vw,30px);overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px rgba(23,23,26,.08),0 30px 60px -24px rgba(0,0,0,.55);padding:clamp(8px,1.8vw,14px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(12px,2.4vw,18px)"><img src="assets/screens/food-diary.jpeg" alt="Refine food diary showing the daily calorie goal, food eaten and calories remaining, with breakfast entries and their calories." style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-28.698%;display:block"></div>
-        </div>
-        <div style="position:absolute;top:0;right:0;margin-top:34%;width:56%;aspect-ratio:874/830;z-index:2;border-radius:clamp(20px,4vw,30px);overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px rgba(23,23,26,.08),0 30px 60px -24px rgba(0,0,0,.55);padding:clamp(8px,1.8vw,14px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(12px,2.4vw,18px)"><img src="assets/screens/progression.jpeg" alt="Progression chart for an exercise showing current weight and a trend line over time." style="position:absolute;top:0;left:-4.119%;width:108.238%;max-width:none;height:auto;margin-top:-78.947%;display:block"></div>
-        </div>
-        <div style="position:absolute;top:0;left:10%;margin-top:80%;width:58%;aspect-ratio:866/620;z-index:3;border-radius:clamp(20px,4vw,30px);overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px rgba(23,23,26,.08),0 30px 60px -24px rgba(0,0,0,.55);padding:clamp(8px,1.8vw,14px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:clamp(12px,2.4vw,18px)"><img src="assets/screens/workout-history.jpeg" alt="Workout history card for a leg session, showing total weight lifted, duration and the sets for each exercise." style="position:absolute;top:0;left:-4.619%;width:109.238%;max-width:none;height:auto;margin-top:-56.582%;display:block"></div>
-        </div>
-      
-    </div>
-  </section>
+<div class="ticker" aria-hidden="true">
+  <div class="track">
+    <span>Workout templates</span><span>Live set logging</span><span>Barcode scanning</span><span>AI label scanning</span><span>Macros &amp; micronutrients</span><span>Progression charts</span><span>Supplements</span><span>Body weight trends</span>
+    <span>Workout templates</span><span>Live set logging</span><span>Barcode scanning</span><span>AI label scanning</span><span>Macros &amp; micronutrients</span><span>Progression charts</span><span>Supplements</span><span>Body weight trends</span>
+  </div>
+</div>
 
-  <section data-screen-label="Problem and fix" aria-labelledby="story-title" style="max-width:1160px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,80px)">
-    <div style="flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px">
-      <p style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--chip-lav);color:var(--lav);font-size:14px;font-weight:600">Why it exists</p>
-      <h2 id="story-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;text-wrap:balance">Two apps, merged into one.</h2>
-      <p style="font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:52ch;text-wrap:pretty">Refine started with a common problem: workouts logged in one app, food in another, and constant switching between the two to see the full picture.</p>
+<section id="why">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Why Refined</span>
+      <h2>Two apps, merged into one.</h2>
+      <p class="lede">Workouts in one app, food in another, and constant switching to see the full picture. Refined puts it all in one place.</p>
     </div>
-    <div style="flex:1 1 380px;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px">
-      <div style="background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px">
-        <span style="width:44px;height:44px;border-radius:14px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">fitness_center</span></span>
-        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Workout app</span><span style="font-size:14px;color:var(--muted)">Sets, reps, templates</span></span>
-      </div>
-      <span aria-hidden="true" style="width:32px;height:32px;border-radius:999px;border:1px solid var(--line);color:var(--muted);display:grid;place-items:center"><span class="material-symbols-rounded" style="font-size:18px">add</span></span>
-      <div style="background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px">
-        <span style="width:44px;height:44px;border-radius:14px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">restaurant</span></span>
-        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Food app</span><span style="font-size:14px;color:var(--muted)">Meals, macros, barcodes</span></span>
-      </div>
-      <span aria-hidden="true" style="grid-column:1 / -1;justify-self:center;color:var(--muted);display:grid;place-items:center;height:36px"><span class="material-symbols-rounded" style="font-size:24px">arrow_downward</span></span>
-      <div style="grid-column:1 / -1;background:var(--surface);border:1.5px solid #1B6BCD;border-radius:28px;padding:24px;display:flex;align-items:center;gap:18px;box-shadow:0 20px 60px -30px rgba(27,107,205,.6)">
-        <span style="flex:none;width:52px;height:52px;border-radius:16px;background:#1B6BCD;color:#FFFFFF;display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:28px;font-variation-settings:'FILL' 1">check</span></span>
-        <span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;font-size:20px;letter-spacing:-0.01em">Refine</span><span style="font-size:15px;color:var(--muted)">Workouts, food and body weight in one place</span></span>
-      </div>
+    <div class="merge">
+      <div class="card rv"><div class="ic">🏋️</div><h3><s>A workout app</s></h3><p>Sets, reps, templates, but no idea what you ate.</p></div>
+      <div class="card rv"><div class="ic">🥗</div><h3><s>A food app</s></h3><p>Meals, macros, barcodes, but no idea how you trained.</p></div>
+      <div class="card win rv"><div class="ic">✅</div><h3>Refined</h3><p>Workouts, food and body weight side by side, so progress finally makes sense.</p></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="features" data-screen-label="Features" aria-labelledby="features-title" style="max-width:1160px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,40px);display:flex;flex-direction:column;gap:clamp(36px,5vw,56px)">
-    <div style="display:flex;flex-direction:column;gap:20px;max-width:640px">
-      <p style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--chip-lav);color:var(--lav);font-size:14px;font-weight:600">Features</p>
-      <h2 id="features-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;text-wrap:balance">What Refine does.</h2>
-      <p style="font-size:clamp(17px,2vw,19px);color:var(--muted);text-wrap:pretty">Three areas that used to live in separate apps, plus optional sync.</p>
+<section id="features" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you track, in one place.</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start">
-      <article aria-labelledby="f-workouts" style="background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <span style="width:52px;height:52px;border-radius:16px;background:var(--chip-blue);color:var(--accent);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:28px">fitness_center</span></span>
-          <h3 id="f-workouts" style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Workouts</h3>
-        </div>
-        <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px">
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">edit_note</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Templates and live logging</span><span style="font-size:15px;color:var(--muted)">Build workout templates, then log each session as you train.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">menu_book</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Exercise library</span><span style="font-size:15px;color:var(--muted)">Browse A–Z, by muscle or by equipment.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">show_chart</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Progression charts</span><span style="font-size:15px;color:var(--muted)">See how each exercise is moving over time.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">history</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Workout history</span><span style="font-size:15px;color:var(--muted)">Every session you've logged, in one place.</span></span></li>
+
+    <div class="feat">
+      <div class="copy rv">
+        <span class="tag">Training</span>
+        <h3>Log every set. Watch every lift climb.</h3>
+        <p class="lede">Build templates, log sessions live as you train, and see exactly how each exercise is moving over time.</p>
+        <ul>
+          <li><i>1</i><div><b>Templates &amp; live logging</b><span>Set up your routine once, then tap through it at the gym.</span></div></li>
+          <li><i>2</i><div><b>Exercise library</b><span>Browse A–Z, by muscle or by equipment.</span></div></li>
+          <li><i>3</i><div><b>Progression &amp; PRs</b><span>Estimated 1RM, PR weight and volume charts for every exercise.</span></div></li>
+          <li><i>4</i><div><b>Muscle activity</b><span>See which muscle groups you're hitting, and which you're skipping.</span></div></li>
         </ul>
-      </article>
-      <article aria-labelledby="f-nutrition" style="background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-        <div style="display:flex;align-items:center;gap:14px">
-          <span style="width:52px;height:52px;border-radius:16px;background:var(--chip-lav);color:var(--lav);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:28px">restaurant</span></span>
-          <h3 id="f-nutrition" style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Nutrition</h3>
-        </div>
-        <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px">
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--lav);flex:none;margin-top:1px">restaurant_menu</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Food diary</span><span style="font-size:15px;color:var(--muted)">Split by meal, with macros and micronutrients.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--lav);flex:none;margin-top:1px">barcode_scanner</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Barcode scanning</span><span style="font-size:15px;color:var(--muted)">Scan a packet to add it to your diary.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--lav);flex:none;margin-top:1px">document_scanner</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Label scanning</span><span style="font-size:15px;color:var(--muted)">Point the camera at a nutrition label and AI reads the values for you.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--lav);flex:none;margin-top:1px">bookmark</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Saved meals</span><span style="font-size:15px;color:var(--muted)">Log the meals you eat often in one go.</span></span></li>
-          <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--lav);flex:none;margin-top:1px">pill</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Supplements</span><span style="font-size:15px;color:var(--muted)">Keep track of what you take each day.</span></span></li>
+      </div>
+      <div class="visual rv">
+        <div class="blob" style="background:linear-gradient(160deg,#DCE6FF,#C4D4FF)"></div>
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/workout-history.jpg" alt="Workout history showing a leg session with weight lifted, duration and every set" loading="lazy"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/muscle-radar.jpg" alt="Radar chart of training sets by muscle group" loading="lazy"></div></div>
+      </div>
+    </div>
+
+    <div class="feat flip">
+      <div class="copy rv">
+        <span class="tag" style="background:#FFE7D6;color:#B4500C">Nutrition</span>
+        <h3>Scan it, log it, know what's in it.</h3>
+        <p class="lede">A food diary split by meal, with macros and micronutrients. Scan a barcode, or snap the label and let AI read the values for you.</p>
+        <ul>
+          <li><i>1</i><div><b>Barcode &amp; label scanning</b><span>No barcode? Take a photo of the label instead.</span></div></li>
+          <li><i>2</i><div><b>Macros and 30+ micronutrients</b><span>Protein, carbs and fat, plus vitamins and minerals against daily targets.</span></div></li>
+          <li><i>3</i><div><b>Saved meals</b><span>Log your usual breakfast in one tap.</span></div></li>
+          <li><i>4</i><div><b>Supplements</b><span>Track vitamins, omega-3 and the rest alongside your food.</span></div></li>
         </ul>
-      </article>
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <article aria-labelledby="f-body" style="background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,32px);display:flex;flex-direction:column;gap:28px">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="width:52px;height:52px;border-radius:16px;background:var(--chip-blue);color:var(--accent);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:28px">monitor_weight</span></span>
-            <h3 id="f-body" style="font-size:24px;font-weight:600;letter-spacing:-0.02em">Body</h3>
-          </div>
-          <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px">
-            <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">straighten</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Weight and measurements</span><span style="font-size:15px;color:var(--muted)">Log your weight and body measurements.</span></span></li>
-            <li style="display:flex;gap:14px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:var(--accent);flex:none;margin-top:1px">trending_down</span><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Trend charts</span><span style="font-size:15px;color:var(--muted)">See which way things are heading, not just today's number.</span></span></li>
-          </ul>
-        </article>
-        <article aria-labelledby="f-sync" style="background:var(--surface);border:1px dashed var(--line);border-radius:28px;padding:clamp(24px,3vw,32px);display:flex;gap:16px;align-items:flex-start">
-          <span style="flex:none;width:44px;height:44px;border-radius:14px;background:var(--surface-2);color:var(--text);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">sync</span></span>
-          <span style="display:flex;flex-direction:column;gap:4px">
-            <h3 id="f-sync" style="font-size:18px;font-weight:600">Plus: optional sync</h3>
-            <span style="font-size:15px;color:var(--muted)">Use Refine across your devices. Sync stays off unless you turn it on.</span>
-          </span>
-        </article>
+      </div>
+      <div class="visual rv">
+        <div class="blob" style="background:linear-gradient(160deg,#FFEBDD,#FFD7BC)"></div>
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/label-scan.jpg" alt="Label scan reading calories, protein, carbs and fat from a photo of a cereal box" loading="lazy"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/micronutrients.jpg" alt="Nutrient breakdown with protein, carbs, fat and vitamins against daily targets" loading="lazy"></div></div>
+        <img class="mascot" src="assets/ratty/ratty-phone.webp" alt="" style="right:-10px;bottom:-20px" loading="lazy">
       </div>
     </div>
-  </section>
 
-  <section id="screens" data-screen-label="Screenshots" aria-labelledby="screens-title" style="padding:clamp(56px,9vw,112px) 0;display:flex;flex-direction:column;gap:clamp(28px,4vw,44px)">
-    <div style="max-width:1160px;width:100%;margin:0 auto;padding:0 clamp(20px,5vw,40px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px">
-      <div style="display:flex;flex-direction:column;gap:20px">
-        <p style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--chip-lav);color:var(--lav);font-size:14px;font-weight:600">Screenshots</p>
-        <h2 id="screens-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600">A look inside.</h2>
+    <div class="feat">
+      <div class="copy rv">
+        <span class="tag" style="background:#D8F5E8;color:#0F7A4F">Body &amp; progress</span>
+        <h3>See the trend, not just today's number.</h3>
+        <p class="lede">Log your weight and measurements, then watch the 90-day trend and how consistent you've really been.</p>
+        <ul>
+          <li><i>1</i><div><b>Weight &amp; measurements</b><span>Chest, waist, arms, legs: log as often as you like.</span></div></li>
+          <li><i>2</i><div><b>Trend charts</b><span>Start, lowest and average weight over 7 days to 12 months.</span></div></li>
+          <li><i>3</i><div><b>Consistency calendar</b><span>Every day you trained or tracked, at a glance.</span></div></li>
+          <li><i>4</i><div><b>Optional sync</b><span>Use Refined across your devices. Off unless you turn it on.</span></div></li>
+        </ul>
       </div>
-      <div style="display:flex;gap:8px">
-        <button type="button" onClick="{{ prev }}" aria-label="Previous screenshot" style="width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0" style-hover="background:var(--surface-2)"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">chevron_left</span></button>
-        <button type="button" onClick="{{ next }}" aria-label="Next screenshot" style="width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:grid;place-items:center;cursor:pointer;padding:0" style-hover="background:var(--surface-2)"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:24px">chevron_right</span></button>
+      <div class="visual rv">
+        <div class="blob" style="background:linear-gradient(160deg,#DDF6EA,#BEEBD5)"></div>
+        <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/body-tracker.jpg" alt="Body tracker with a 90-day weight chart" loading="lazy"></div></div>
+        <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/consistency.jpg" alt="Consistency calendar showing the days trained" loading="lazy"></div></div>
+        <img class="mascot" src="assets/ratty/ratty-sit.webp" alt="" style="left:-6px;bottom:-24px;width:150px" loading="lazy">
       </div>
     </div>
-    <div ref="{{ trackRef }}" role="region" aria-label="App screenshots, scroll sideways" tabindex="0" style="display:flex;gap:clamp(16px,3vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px max(clamp(20px,5vw,40px),calc((100vw - 1080px) / 2)) 16px;scroll-padding:0 max(clamp(20px,5vw,40px),calc((100vw - 1080px) / 2))">
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/workout-history.jpeg" alt="Workout history listing recent sessions with total weight lifted, records and duration, and the sets for each exercise." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-51.876%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Workouts</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Every session saved, with weight lifted, duration and records.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/progression.jpeg" alt="Progression chart for chest supported row showing estimated one-rep max, PR weight and a weight trend line." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-54.084%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Progression</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">See how each exercise is moving over time.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/exercise-library.jpeg" alt="Exercise library sorted A to Z, with the muscle group and equipment for each exercise." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-27.594%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Exercise library</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Browse A–Z, by muscle or by equipment.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/food-diary.jpeg" alt="Food diary with daily calorie goal and remaining calories, and breakfast and lunch entries." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-28.698%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Food diary</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Each meal with its calories and macros.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/micronutrients.jpeg" alt="Nutrient breakdown showing protein, carbs and fat progress, plus vitamins and other nutrients against daily targets." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-48.565%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Micronutrients</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Vitamins, fibre and more, against your targets.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/label-scan.jpeg" alt="Label scan result showing the product name, brand and per-serving calories, protein, carbs and fat read from a photo." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-103.753%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Label scanning</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Photograph a nutrition label and check the values.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/body-tracker.jpeg" alt="Body tracker showing a 90-day weight chart with start, lowest and average weight." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-46.358%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Body tracker</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Weight trends over 7 days, 90 days or all time.</span></figcaption>
-      </figure>
-      <figure style="flex:none;width:min(340px,80vw);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px">
-        <div style="position:relative;width:100%;aspect-ratio:906/1000;border-radius:32px;overflow:hidden;background:#F2F2F2;box-shadow:0 0 0 1px var(--line),0 30px 60px -30px rgba(0,0,0,.45);padding:clamp(12px,2.4vw,18px)">
-          <div style="position:relative;width:100%;height:100%;overflow:hidden;border-radius:18px"><img src="assets/screens/muscle-radar.jpeg" alt="Radar chart of training sets by muscle group, with workout count, total kilograms lifted and training time." loading="lazy" style="position:absolute;top:0;left:-2.208%;width:104.415%;max-width:none;height:auto;margin-top:-52.980%;display:block"></div>
-        </div>
-        <figcaption style="display:flex;flex-direction:column;gap:4px;padding-right:12px"><span style="font-weight:600;font-size:18px;letter-spacing:-0.01em">Muscle activity</span><span style="font-size:15px;color:var(--muted);text-wrap:pretty">Which muscle groups you train most.</span></figcaption>
-      </figure>
-    </div>
-  </section>
+  </div>
+</section>
 
-  <section id="privacy" data-screen-label="Privacy" aria-labelledby="privacy-title" style="max-width:1160px;margin:0 auto;padding:clamp(40px,7vw,80px) clamp(20px,5vw,40px)">
-    <div style="background:#0C3569;color:#F2F2F2;border-radius:clamp(28px,4vw,40px);padding:clamp(28px,6vw,72px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(36px,5vw,64px);overflow:hidden">
-      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:20px">
-        <span style="width:60px;height:60px;border-radius:20px;background:#1B6BCD;color:#FFFFFF;display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:32px;font-variation-settings:'FILL' 1">lock</span></span>
-        <h2 id="privacy-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;text-wrap:balance">Your data stays on your phone.</h2>
-        <p style="font-size:clamp(17px,2vw,19px);color:#C9D6EA;max-width:46ch;text-wrap:pretty">Everything you log in Refine is stored locally on your device. Nothing is uploaded unless you turn on sync.</p>
-        <p style="font-size:clamp(17px,2vw,19px);color:#C9D6EA;max-width:46ch;text-wrap:pretty">By default, the only thing that leaves your phone is the details you sign up with.</p>
-        <a href="privacy.html" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;color:#3DB5F5;font-weight:600;text-decoration:none;min-height:44px" style-hover="color:#FFFFFF">Read the privacy policy<span class="material-symbols-rounded" aria-hidden="true" style="font-size:20px">arrow_forward</span></a>
-      </div>
-      <div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:14px">
-        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px">
-          <h3 style="display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:#3DB5F5">smartphone</span>Stays on your phone</h3>
-          <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px">
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Workouts</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Exercise history</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Food diary</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Saved meals</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Supplements</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Weight</li>
-            <li style="padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:15px">Measurements</li>
-          </ul>
-        </div>
-        <div style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:8px 24px;display:flex;flex-direction:column">
-          <h3 style="display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;padding:16px 0 8px"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px;color:#3DB5F5">cloud_upload</span>Leaves your phone</h3>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)">
-            <span style="font-size:16px">Sign-up details</span>
-            <span style="padding:4px 12px;border-radius:999px;background:#DFD8F7;color:#0C3569;font-size:14px;font-weight:600">By default</span>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 0 16px">
-            <span style="font-size:16px">Everything you log</span>
-            <span style="padding:4px 12px;border-radius:999px;background:rgba(61,181,245,.16);color:#BFE6FB;font-size:14px;font-weight:600">Only if you turn on sync</span>
-          </div>
+<section class="eps" id="episodes">
+  <div class="wrap">
+    <div class="top">
+      <div class="rv">
+        <span class="eyebrow">Meet Ratty</span>
+        <h2 style="margin:14px 0 18px">The gym rat who tracks everything.</h2>
+        <p class="lede">Ratty and his friends show what tracking actually looks like: the "healthy" salad, the "small" coffee, the fourteen supplements. New episodes every week.</p>
+        <div class="cast">
+          <span><b>Ratty</b> · tracks everything</span>
+          <span><b>Chad</b> · "hardgainer"</span>
+          <span><b>Gerald</b> · "it's only a bit of oil"</span>
+          <span><b>Bella</b> · posts it before she eats it</span>
         </div>
       </div>
+      <img class="rv" src="assets/ratty/ratty-thumb.webp" alt="" loading="lazy">
     </div>
-  </section>
+    <div class="reel">
+      <button class="ep rv" data-src="assets/episodes/chad-supplements.mp4"><img src="assets/episodes/chad-supplements.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>Chad's 14 supplements</b><small>Hasn't eaten since Tuesday</small></span></button>
+      <button class="ep rv" data-src="assets/episodes/gerald-roast-potatoes.mp4"><img src="assets/episodes/gerald-roast-potatoes.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>Gerald's roast potatoes</b><small>"It's just potatoes"</small></span></button>
+      <button class="ep rv" data-src="assets/episodes/ratbucks.mp4"><img src="assets/episodes/ratbucks.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>The Ratbucks coffee</b><small>A "small" one</small></span></button>
+      <button class="ep rv" data-src="assets/episodes/bella-weigh-in.mp4"><img src="assets/episodes/bella-weigh-in.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>Bella's Monday weigh-in</b><small>After the weekend</small></span></button>
+      <button class="ep rv" data-src="assets/episodes/gerald-tracks-food.mp4"><img src="assets/episodes/gerald-tracks-food.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>Teaching Gerald to track</b><small>He's a natural. Sort of.</small></span></button>
+      <button class="ep rv" data-src="assets/episodes/leg-day.mp4"><img src="assets/episodes/leg-day.jpg" alt="" loading="lazy"><span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span><span class="t"><b>Never skip leg day</b><small>Chad did. Every time.</small></span></button>
+    </div>
+    <div class="follow rv">
+      <a href="https://www.tiktok.com/@refinemobile"><svg><use href="#tiktok"/></svg>Follow on TikTok</a>
+      <a href="https://www.instagram.com/getrefinemobile/"><svg><use href="#insta"/></svg>Follow on Instagram</a>
+    </div>
+  </div>
+</section>
 
-  <section id="indie" data-screen-label="Built in public" aria-labelledby="indie-title" style="max-width:1160px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:clamp(40px,6vw,80px)">
-    <div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:20px">
-      <p style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--chip-lav);color:var(--lav);font-size:14px;font-weight:600">Independent</p>
-      <h2 id="indie-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600;text-wrap:balance">Independent, and shaped by feedback.</h2>
-      <p style="font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:50ch;text-wrap:pretty">Refine is an independent app.</p>
-      <p style="font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:50ch;text-wrap:pretty">Bug reports, feature requests and honest opinions from people using Refine decide what gets built next.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
-        <a href="support.html" style="display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;text-decoration:none" style-hover="background:#10498F;color:#FFFFFF">Send feedback<span class="material-symbols-rounded" aria-hidden="true" style="font-size:20px">arrow_forward</span></a>
-      </div>
+<section id="screens">
+  <div class="wrap g-head rv">
+    <div class="head" style="margin-bottom:0">
+      <span class="eyebrow">Screens</span>
+      <h2 style="margin-top:14px">Take a look inside.</h2>
     </div>
-    <dl style="flex:1 1 360px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:8px clamp(20px,3vw,28px)">
-      <div style="display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)"><dt style="color:var(--muted)">Developer</dt><dd style="font-weight:600;text-align:right">Independent</dd></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)"><dt style="color:var(--muted)">Platform</dt><dd style="font-weight:600;text-align:right">iPhone · Android planned</dd></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)"><dt style="color:var(--muted)">Status</dt><dd style="font-weight:600;text-align:right">On the App Store</dd></div>
-      <div style="display:flex;justify-content:space-between;gap:16px;padding:18px 0"><dt style="color:var(--muted)">Price</dt><dd style="font-weight:600;text-align:right">Free</dd></div>
-    </dl>
-  </section>
+    <div class="arrows"><button type="button" aria-label="Previous" data-dir="-1">←</button><button type="button" aria-label="Next" data-dir="1">→</button></div>
+  </div>
+  <div class="gallery" id="gallery" style="margin-top:36px">
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/food-diary.jpg" alt="Food diary with calorie goal and meals" loading="lazy"></div></div><figcaption>Food diary<span>Goal, food and what's left</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/workout-history.jpg" alt="Workout history" loading="lazy"></div></div><figcaption>Workout history<span>Every session, every set</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/progression.jpg" alt="Exercise progression chart" loading="lazy"></div></div><figcaption>Progression<span>1RM, PRs and trends</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/label-scan.jpg" alt="Label scanning" loading="lazy"></div></div><figcaption>Label scanning<span>AI reads the label for you</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/micronutrients.jpg" alt="Micronutrients" loading="lazy"></div></div><figcaption>Micronutrients<span>Vitamins and minerals</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/exercise-library.jpg" alt="Exercise library" loading="lazy"></div></div><figcaption>Exercise library<span>By muscle or equipment</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/muscle-radar.jpg" alt="Muscle activity radar" loading="lazy"></div></div><figcaption>Muscle activity<span>Spot the gaps</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/body-tracker.jpg" alt="Body tracker" loading="lazy"></div></div><figcaption>Body tracker<span>Weight and measurements</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/consistency.jpg" alt="Consistency calendar" loading="lazy"></div></div><figcaption>Consistency<span>Days trained at a glance</span></figcaption></figure>
+    <figure><div class="phone"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/supplements.jpg" alt="Supplements" loading="lazy"></div></div><figcaption>Supplements<span>Tracked with your food</span></figcaption></figure>
+  </div>
+</section>
 
-  <section id="faq" data-screen-label="FAQ" aria-labelledby="faq-title" style="max-width:1160px;margin:0 auto;padding:clamp(56px,9vw,112px) clamp(20px,5vw,40px);display:flex;flex-wrap:wrap;gap:clamp(32px,6vw,80px)">
-    <div style="flex:1 1 280px;display:flex;flex-direction:column;gap:20px">
-      <p style="align-self:flex-start;padding:6px 14px;border-radius:999px;background:var(--chip-lav);color:var(--lav);font-size:14px;font-weight:600">FAQ</p>
-      <h2 id="faq-title" style="font-size:clamp(32px,5vw,52px);line-height:1.06;letter-spacing:-0.03em;font-weight:600">Questions.</h2>
-      <p style="color:var(--muted)">Something else? <a href="support.html">Get in touch</a>.</p>
-    </div>
-    <div style="flex:2 1 480px;min-width:0;border-top:1px solid var(--line)">
-      <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq1 }}" aria-expanded="{{ q1 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Is it free?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi1 }}</span></span></button></h3>
-        <sc-if value="{{ q1 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Yes. Refine is free to download and use.</p></sc-if>
+<section id="privacy" style="padding-top:20px">
+  <div class="wrap">
+    <div class="priv rv">
+      <div>
+        <div class="lock"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10.5" width="16" height="11" rx="3"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div>
+        <h2>Your data stays on your phone.</h2>
+        <p class="lede">Everything you log in Refined is stored locally on your device. Nothing is uploaded unless you turn on sync.</p>
+        <a class="more" href="privacy.html">Read the privacy policy →</a>
       </div>
-      <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq2 }}" aria-expanded="{{ q2 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Is it on Android?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi2 }}</span></span></button></h3>
-        <sc-if value="{{ q2 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Not yet. Android is planned. For now, Refine is iPhone only.</p></sc-if>
-      </div>
-      <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq3 }}" aria-expanded="{{ q3 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Where is my data stored?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi3 }}</span></span></button></h3>
-        <sc-if value="{{ q3 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">On your phone. Everything you log stays on your device unless you turn on sync. Your sign-up details are the only thing that leaves it by default. The <a href="privacy.html">privacy policy</a> has the details.</p></sc-if>
-      </div>
-      <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq4 }}" aria-expanded="{{ q4 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">Do I need an account?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi4 }}</span></span></button></h3>
-        <sc-if value="{{ q4 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Yes, you sign up when you first open the app. Your sign-up details are stored with the account. Everything else stays on your phone unless you turn on sync.</p></sc-if>
-      </div>
-      <div style="border-bottom:1px solid var(--line)">
-        <h3 style="font-size:inherit;font-weight:inherit"><button type="button" onClick="{{ tq5 }}" aria-expanded="{{ q5 }}" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0;background:none;border:0;color:var(--text);font-family:inherit;font-size:clamp(18px,2vw,20px);font-weight:600;text-align:left;cursor:pointer">How do I give feedback?<span style="flex:none;width:36px;height:36px;border-radius:999px;background:var(--surface);display:grid;place-items:center"><span class="material-symbols-rounded" aria-hidden="true" style="font-size:22px">{{ qi5 }}</span></span></button></h3>
-        <sc-if value="{{ q5 }}" hint-placeholder-val="{{ false }}"><p style="padding:0 52px 24px 0;color:var(--muted);text-wrap:pretty">Use the feedback option inside the app, or email <a href="{{ mailto }}">{{ supportEmail }}</a>. Every message gets read.</p></sc-if>
+      <div class="lists">
+        <div class="box"><h4>📱 Stays on your phone</h4><div class="chips"><span>Workouts</span><span>Exercise history</span><span>Food diary</span><span>Saved meals</span><span>Supplements</span><span>Weight</span><span>Measurements</span></div></div>
+        <div class="box"><h4>☁️ Leaves your phone</h4><div class="chips"><span>Your sign-up details</span><span>Everything else, only if you turn on sync</span></div></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section data-screen-label="Final CTA" aria-labelledby="cta-title" style="max-width:1160px;margin:0 auto;padding:clamp(24px,5vw,56px) clamp(20px,5vw,40px) clamp(64px,10vw,120px)">
-    <div style="position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:clamp(28px,4vw,40px);padding:clamp(48px,8vw,96px) clamp(24px,5vw,64px);display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
-      <div aria-hidden="true" style="position:absolute;left:50%;bottom:-60%;width:120%;height:100%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(27,107,205,.22),transparent);pointer-events:none"></div>
-      <h2 id="cta-title" style="position:relative;font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-0.035em;font-weight:600;text-wrap:balance">Get Refine.</h2>
-      <p style="position:relative;font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:44ch;text-wrap:pretty">Free on the App Store for iPhone. Android is planned.</p>
-      <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:8px">
-        <a href="{{ appStoreUrl }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;background:#1B6BCD;color:#FFFFFF;font-weight:600;font-size:17px;text-decoration:none" style-hover="background:#10498F;color:#FFFFFF">Download on the App Store<span class="material-symbols-rounded" aria-hidden="true" style="font-size:20px">arrow_outward</span></a>
-      </div>
+<section id="faq" style="padding-top:40px">
+  <div class="wrap faq">
+    <div class="rv">
+      <span class="eyebrow">FAQ</span>
+      <h2 style="margin-top:14px">Questions, answered.</h2>
+      <p class="lede" style="margin-top:16px">Something else? Email <a href="mailto:support@refinemobile.com" style="color:var(--blue);font-weight:600">support@refinemobile.com</a> or visit the <a href="support.html" style="color:var(--blue);font-weight:600">support page</a>.</p>
     </div>
-  </section>
+    <div class="rv">
+      <details open><summary>Is Refined free?</summary><p>Yes. Refined is free on the App Store for iPhone.</p></details>
+      <details><summary>Is it on Android?</summary><p>Not yet. Android is planned.</p></details>
+      <details><summary>Where is my data stored?</summary><p>On your phone. Nothing is uploaded unless you turn on sync.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, you'll sign up the first time you open the app.</p></details>
+      <details><summary>Who makes Refined?</summary><p>Refined is an independent app, built by one developer and shaped by the people who use it. Got an idea? Send feedback from inside the app or through the <a href="support.html">support page</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="card rv">
+      <div style="position:relative">
+        <h2>Your turn.</h2>
+        <p>Download Refined and start tracking the gym and the kitchen in one place. Ratty's already started.</p>
+        <a class="btn-store" href="https://apps.apple.com/gb/app/refined/id6746036339"><svg><use href="#apple"/></svg><span><small>Download on the</small><strong>App Store</strong></span></a>
+        <div class="note">Free on iPhone. Android is planned.</div>
+      </div>
+      <img src="assets/ratty/ratty-point.webp" alt="Ratty pointing at you" loading="lazy">
+    </div>
+  </div>
+</section>
+
 </main>
 
-<footer style="border-top:1px solid var(--line)">
-  <div style="max-width:1160px;margin:0 auto;padding:40px clamp(20px,5vw,40px) 48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px">
-    <div style="display:flex;flex-direction:column;gap:4px">
-      <span style="font-size:20px;font-weight:600;letter-spacing:-0.02em">Refine</span>
-      <span style="font-size:14px;color:var(--muted)">Training and nutrition, in one app.</span>
-    </div>
-    <nav aria-label="Footer">
-      <ul role="list" style="list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px">
-        <li><a href="privacy.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none;font-size:15px" style-hover="color:var(--accent)">Privacy Policy</a></li>
-        <li><a href="support.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none;font-size:15px" style-hover="color:var(--accent)">Support / Contact</a></li>
-      </ul>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/app-icon.svg" alt="">Refined</a>
+    <span>© 2026 Refined</span>
+    <nav>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="support.html">Support</a>
+      <a href="https://www.tiktok.com/@refinemobile">TikTok</a>
+      <a href="https://www.instagram.com/getrefinemobile/">Instagram</a>
+      <a href="https://apps.apple.com/gb/app/refined/id6746036339">App Store</a>
     </nav>
-    <p style="font-size:14px;color:var(--muted)">© 2026 Refine</p>
   </div>
 </footer>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;appStoreUrl&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;https://apps.apple.com/gb/app/refined/id6746036339&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;},&quot;supportEmail&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;support@refinemobile.com&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Links&quot;}}">
-class Component extends DCLogic {
-  state = { narrow: window.innerWidth < 880, menuOpen: false, theme: 'dark', faq: 0 };
-  trackRef = React.createRef();
-  componentDidMount() {
-    let t = 'dark';
-    try { t = localStorage.getItem('refine-theme') === 'light' ? 'light' : 'dark'; } catch (e) {}
-    document.documentElement.setAttribute('data-theme', t);
-    this.mq = window.matchMedia('(max-width: 879px)');
-    this.onMq = () => this.setState(s => ({ narrow: this.mq.matches, menuOpen: this.mq.matches && s.menuOpen }));
-    this.mq.addEventListener('change', this.onMq);
-    this.setState({ theme: t, narrow: this.mq.matches });
-  }
-  componentWillUnmount() { this.mq && this.mq.removeEventListener('change', this.onMq); }
-  toggleTheme = () => {
-    const t = this.state.theme === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('refine-theme', t); } catch (e) {}
-    this.setState({ theme: t });
-  };
-  scrollTrack(dir) {
-    const el = this.trackRef.current;
-    if (!el) return;
-    const item = el.querySelector('figure');
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 24;
-    const step = item ? item.getBoundingClientRect().width + gap : 280;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const max = el.scrollWidth - el.clientWidth;
-    const target = Math.max(0, Math.min(max, el.scrollLeft + dir * step));
-    const start = el.scrollLeft;
-    el.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-    clearTimeout(this.scrollT);
-    this.scrollT = setTimeout(() => { if (el.scrollLeft === start && target !== start) el.scrollLeft = target; }, 350);
-  }
-  renderVals() {
-    const p = this.props, s = this.state, light = s.theme === 'light';
-    const email = p.supportEmail ?? 'support@refinemobile.com';
-    const v = {
-      appStoreUrl: p.appStoreUrl ?? 'https://apps.apple.com/gb/app/refined/id6746036339',
-      supportEmail: email,
-      mailto: 'mailto:' + email,
-      wide: !s.narrow,
-      narrow: s.narrow,
-      menuOpen: s.menuOpen,
-      menuOpenNarrow: s.narrow && s.menuOpen,
-      menuIcon: s.menuOpen ? 'close' : 'menu',
-      menuLabel: s.menuOpen ? 'Close menu' : 'Open menu',
-      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
-      closeMenu: () => this.setState({ menuOpen: false }),
-      themeIcon: light ? 'dark_mode' : 'light_mode',
-      themeLabel: light ? 'Switch to dark theme' : 'Switch to light theme',
-      toggleTheme: this.toggleTheme,
-      trackRef: this.trackRef,
-      prev: () => this.scrollTrack(-1),
-      next: () => this.scrollTrack(1)
-    };
-    for (let i = 1; i <= 5; i++) {
-      const open = s.faq === i;
-      v['q' + i] = open;
-      v['qi' + i] = open ? 'remove' : 'add';
-      v['tq' + i] = () => this.setState(st => ({ faq: st.faq === i ? 0 : i }));
-    }
-    return v;
-  }
-}
+
+<dialog id="player"><button class="x" aria-label="Close">×</button><video id="vid" controls playsinline></video></dialog>
+
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  addEventListener('scroll',function(){nav.classList.toggle('scrolled',scrollY>8)},{passive:true});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el,i){io.observe(el)});
+  document.querySelectorAll('.reel .ep').forEach(function(el,i){el.style.transitionDelay=(i*70)+'ms'});
+  var dlg=document.getElementById('player'),vid=document.getElementById('vid');
+  document.querySelectorAll('.ep').forEach(function(b){b.addEventListener('click',function(){vid.src=b.dataset.src;if(dlg.showModal){dlg.showModal()}vid.play().catch(function(){})})});
+  function close(){vid.pause();vid.removeAttribute('src');vid.load();if(dlg.open)dlg.close()}
+  dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.classList.contains('x'))close()});
+  dlg.addEventListener('cancel',function(){vid.pause()});
+  dlg.addEventListener('close',function(){vid.pause()});
+  var g=document.getElementById('gallery');
+  document.querySelectorAll('.arrows button').forEach(function(b){b.addEventListener('click',function(){g.scrollBy({left:+b.dataset.dir*300,behavior:'smooth'})})});
+})();
 </script>
 </body>
 </html>
