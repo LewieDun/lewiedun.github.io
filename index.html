@@ -157,6 +157,20 @@ section{padding:110px 0}
 .feat.band .blob{display:none}
 @media (max-width:920px){.feat.band.gym,.feat.band.kitchen,.feat.band.body{--wash:linear-gradient(180deg,rgba(243,244,248,.95) 0%,rgba(243,244,248,.9) 45%,rgba(243,244,248,.35) 75%,rgba(243,244,248,.25) 100%)}.feat.band{padding:64px 0}}
 
+/* reviews */
+.reviews .head{margin-bottom:40px}
+.rv-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;align-items:stretch}
+.review{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px;display:flex;flex-direction:column;gap:14px}
+.review.lead{background:var(--blue);color:#fff;border-color:transparent}
+.review .stars{font-size:1.15rem;letter-spacing:2px}
+.review h3{font-size:1.25rem}
+.review blockquote{color:var(--ink-2);font-size:1rem;line-height:1.6;flex:1}
+.review.lead blockquote{color:rgba(255,255,255,.88);font-size:1.06rem}
+.review .who{font-size:.85rem;font-weight:600;color:var(--ink-2);display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.review.lead .who{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.2)}
+.rv-more{display:inline-block;margin-top:24px;font-weight:600;color:var(--blue)}
+@media (max-width:920px){.rv-grid{grid-template-columns:1fr}}
+
 /* episodes */
 .eps{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .eps::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-420px;background:radial-gradient(closest-side,rgba(36,87,214,.55),rgba(11,19,48,0));}
@@ -350,6 +364,36 @@ footer a:hover{color:var(--ink)}
       <span class="op" aria-hidden="true">=</span>
       <div class="card win"><div class="ic">✅</div><h3>Refined</h3><p>Workouts, food and body weight side by side, so progress finally makes sense.</p></div>
     </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow">Reviews</span>
+      <h2 style="margin-top:14px">Rated 5.0 on the App Store.</h2>
+    </div>
+    <div class="rv-grid">
+      <figure class="review lead rv">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <h3>Everything I need</h3>
+        <blockquote>"Being able to track workouts and food in one place is the main reason I'm using Refined. Building a custom routine around the equipment at my gym was easy, and live tracking shows last session's numbers next to each set, so I always know what to beat. … It's clean and simple, with no subscription tricks."</blockquote>
+        <figcaption class="who"><span>active user:)</span><span>App Store review</span></figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <h3>Something for Everyone</h3>
+        <blockquote>"It's so easy to use that I've found loads to use even though I'm not a gym goer. The food diary is my favourite bit. … You can tell a lot of thought has gone into making everyday things simple."</blockquote>
+        <figcaption class="who"><span>Nala&amp;Thea</span><span>App Store review</span></figcaption>
+      </figure>
+      <figure class="review rv">
+        <span class="stars" aria-label="5 out of 5 stars">★★★★★</span>
+        <h3>The Perfect Fitness app</h3>
+        <blockquote>"The nutrition feature is a standout for me; it's an easy and completely free way to track your food, which makes staying consistent so much easier."</blockquote>
+        <figcaption class="who"><span>Brodie.Hutch</span><span>App Store review</span></figcaption>
+      </figure>
+    </div>
+    <a class="rv-more rv" href="https://apps.apple.com/gb/app/refined/id6746036339#see-all/reviews">Read all reviews on the App Store →</a>
   </div>
 </section>
 
