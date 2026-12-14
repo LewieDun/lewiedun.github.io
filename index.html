@@ -169,6 +169,15 @@ section{padding:110px 0}
 .feat li b{display:block;font-weight:600}
 .feat li span{color:var(--ink-2);font-size:.96rem}
 
+/* full-width photo bands */
+.feat.band{position:relative;isolation:isolate;border-top:0!important;padding:88px 0}
+.feat.band::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;z-index:-1;background:var(--wash),var(--img) center/cover no-repeat}
+.feat.band.gym{--img:url(assets/bg/gym.jpg);--wash:linear-gradient(90deg,rgba(243,244,248,.96) 0%,rgba(243,244,248,.9) 38%,rgba(243,244,248,.45) 62%,rgba(243,244,248,.2) 100%)}
+.feat.band.kitchen{--img:url(assets/bg/kitchen.jpg);--wash:linear-gradient(270deg,rgba(243,244,248,.96) 0%,rgba(243,244,248,.9) 38%,rgba(243,244,248,.45) 62%,rgba(243,244,248,.2) 100%)}
+.feat.band + .feat{border-top:0}
+.feat.band .blob{display:none}
+@media (max-width:920px){.feat.band.gym,.feat.band.kitchen{--wash:linear-gradient(180deg,rgba(243,244,248,.95) 0%,rgba(243,244,248,.9) 45%,rgba(243,244,248,.35) 75%,rgba(243,244,248,.25) 100%)}.feat.band{padding:64px 0}}
+
 /* episodes */
 .eps{background:var(--navy);color:#fff;position:relative;overflow:hidden}
 .eps::before{content:"";position:absolute;width:900px;height:900px;left:-300px;top:-420px;background:radial-gradient(closest-side,rgba(36,87,214,.55),rgba(11,19,48,0));}
@@ -391,7 +400,7 @@ footer a:hover{color:var(--ink)}
       <h2>Everything you track, in one place.</h2>
     </div>
 
-    <div class="feat">
+    <div class="feat band gym">
       <div class="copy rv">
         <span class="tag">Training</span>
         <h3>Log every set. Watch every lift climb.</h3>
@@ -410,7 +419,7 @@ footer a:hover{color:var(--ink)}
       </div>
     </div>
 
-    <div class="feat flip">
+    <div class="feat flip band kitchen">
       <div class="copy rv">
         <span class="tag" style="background:#FFE7D6;color:#B4500C">Nutrition</span>
         <h3>Scan it, log it, know what's in it.</h3>
@@ -423,7 +432,7 @@ footer a:hover{color:var(--ink)}
         </ul>
       </div>
       <div class="visual rv">
-        <div class="blob" style="inset:0 -6%;background:linear-gradient(160deg,rgba(255,235,221,.25),rgba(255,215,188,.15)),url(assets/bg/kitchen.jpg) center 60%/cover"></div>
+        <div class="blob"></div>
         <div class="phone a"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/label-scan-620.jpg" srcset="assets/app/label-scan-320.jpg 320w, assets/app/label-scan-620.jpg 620w, assets/app/label-scan-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Label scan reading calories, protein, carbs and fat from a photo of a cereal box" loading="lazy"></div></div>
         <div class="phone b"><div class="screen"><div class="sb">9:41<svg><use href="#sb"/></svg></div><img src="assets/app/micronutrients-620.jpg" srcset="assets/app/micronutrients-320.jpg 320w, assets/app/micronutrients-620.jpg 620w, assets/app/micronutrients-946.jpg 946w" sizes="(max-width:520px) 200px, 300px" alt="Nutrient breakdown with protein, carbs, fat and vitamins against daily targets" loading="lazy"></div></div>
         <img class="mascot" src="assets/ratty/ratty-phone.webp" alt="" style="right:-10px;bottom:-20px" loading="lazy">
