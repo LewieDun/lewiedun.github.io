@@ -87,11 +87,11 @@ nav .links a:hover{color:var(--ink);background:rgba(14,20,36,.05)}
 .proof .rating{background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:7px 16px 7px 13px;gap:9px;color:var(--ink);box-shadow:0 10px 24px -14px rgba(11,19,48,.35)}
 .proof .rating .stars{font-size:1.2rem;letter-spacing:2px;line-height:1}
 .proof .rating b{font-family:var(--display);font-weight:800;font-size:1.1rem;line-height:1}
-.stage{position:relative;height:620px}
-.stage .p1{position:absolute;right:0;top:0;--w:310px}
-.stage .p2{position:absolute;right:230px;top:80px;--w:245px;transform:rotate(-7deg)}
-.stage .ratty{position:absolute;left:-50px;bottom:-24px;width:250px;z-index:3;filter:drop-shadow(0 24px 22px rgba(11,19,48,.28))}
-.bubble{position:absolute;z-index:4;left:-30px;bottom:316px;background:#fff;border-radius:18px 18px 4px 18px;padding:10px 14px;font-weight:600;font-size:.95rem;box-shadow:0 14px 30px -12px rgba(11,19,48,.35);white-space:nowrap}
+.stage{position:relative;width:100%;max-width:560px;aspect-ratio:560/620;container-type:inline-size;justify-self:end}
+.stage .p1{position:absolute;right:0;top:0;--w:55.4cqw}
+.stage .p2{position:absolute;right:41cqw;top:14.3cqw;--w:43.75cqw;transform:rotate(-7deg)}
+.stage .ratty{position:absolute;left:-8cqw;bottom:-4cqw;width:44.6cqw;z-index:3;filter:drop-shadow(0 24px 22px rgba(11,19,48,.28))}
+.bubble{position:absolute;z-index:4;left:-4cqw;bottom:56.5cqw;background:#fff;border-radius:18px 18px 4px 18px;padding:1.8cqw 2.5cqw;font-weight:600;font-size:max(12px,2.9cqw);box-shadow:0 14px 30px -12px rgba(11,19,48,.35);white-space:nowrap}
 .bubble b{color:var(--green)}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
 
@@ -299,11 +299,7 @@ footer a:hover{color:var(--ink)}
   .nav-cta{margin-left:auto}
   .hero .wrap,.feat,.priv,.faq,.eps .top{grid-template-columns:1fr}
   .hero{padding-top:28px}
-  .stage{height:540px;margin-top:10px;max-width:560px;width:100%;justify-self:center}
-  .stage .p1{right:4%;--w:250px}
-  .stage .p2{right:auto;left:6%;top:70px;--w:215px}
-  .stage .ratty{left:0;width:210px;bottom:-14px}
-  .bubble{left:6px;bottom:276px}
+  .stage{margin:10px auto 0;justify-self:center}
   .feat.flip .copy{order:0}
   .feat{gap:36px}
   .feat .visual{min-height:500px}
@@ -316,11 +312,6 @@ footer a:hover{color:var(--ink)}
 }
 @media (max-width:520px){
   body{font-size:16px}
-  .stage{height:460px}
-  .stage .p1{--w:200px;right:0}
-  .stage .p2{--w:170px;left:0;top:60px}
-  .stage .ratty{width:165px;left:-10px}
-  .bubble{bottom:212px;left:0;font-size:.82rem;padding:8px 12px}
   .feat .visual .a{--w:215px}
   .feat .visual .b{--w:180px;margin-left:-60px}
   .feat .visual{min-height:440px}
